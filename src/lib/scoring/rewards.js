@@ -23,7 +23,14 @@ const PRONUNCIATION_ENCOURAGEMENTS = [
 
 const STARS_FOR_SPELLING_RIGHT_AWAY = 2
 const STARS_FOR_SPELLING_AFTER_A_MISTAKE = 1
+const STARS_FOR_ANSWERING_RIGHT_AWAY = 2
+const STARS_FOR_ANSWERING_AFTER_A_MISTAKE = 1
 const NO_STAR = 0
+
+/** Trouver la bonne reponse compte, meme apres s'etre trompee. */
+export function starsForAnswer({ attemptNumber }) {
+  return attemptNumber === 1 ? STARS_FOR_ANSWERING_RIGHT_AWAY : STARS_FOR_ANSWERING_AFTER_A_MISTAKE
+}
 
 export function starsForPronunciation(percentage) {
   const reachedThreshold = PRONUNCIATION_STAR_THRESHOLDS.find(

@@ -1,5 +1,5 @@
 /**
- * Les trois exercices de l'application.
+ * Les exercices de l'application.
  *
  * Ces identifiants nomment a la fois l'ecran affiche et le type d'exercice
  * enregistre dans l'historique : ils doivent rester stables, d'anciens
@@ -10,6 +10,7 @@ export const EXERCISE_TYPE = {
   listening: 'listening',
   readAloud: 'readAloud',
   dictation: 'dictation',
+  questions: 'questions',
 }
 
 export const EXERCISES = [
@@ -32,6 +33,13 @@ export const EXERCISES = [
     emoji: '✍️',
     name: 'Dictée',
     hint: 'J’écoute et j’écris',
+    needsMicrophone: false,
+  },
+  {
+    type: EXERCISE_TYPE.questions,
+    emoji: '❓',
+    name: 'Questions',
+    hint: 'J’écoute et je réponds',
     needsMicrophone: false,
   },
 ]

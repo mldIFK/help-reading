@@ -1,9 +1,9 @@
-import { EXERCISES } from '../lib/exerciseTypes.js'
+import { listAvailableExercises } from '../lib/lessons/availableExercises.js'
 import { isSpeechRecognitionAvailable } from '../lib/speech/speechRecognitionService.js'
 import { isSpeechSynthesisAvailable } from '../lib/speech/speechSynthesisService.js'
 
 /**
- * Accueil : la lecon du moment, puis les trois exercices.
+ * Accueil : la lecon du moment, puis ses exercices.
  *
  * Les limitations de l'appareil sont annoncees ici plutot que decouvertes au
  * milieu d'un exercice.
@@ -26,7 +26,7 @@ export default function HomeScreen({
       </button>
 
       <div className="mode-grid">
-        {EXERCISES.map((exercise) => (
+        {listAvailableExercises(lesson).map((exercise) => (
           <button
             key={exercise.type}
             className={`mode-card ${exercise.type}`}

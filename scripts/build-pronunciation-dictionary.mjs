@@ -53,6 +53,7 @@ const HAND_WRITTEN_PRONUNCIATIONS = {
   thursday: 'θ ɜː z d eɪ', friday: 'f ɹ aɪ d eɪ', saturday: 's æ t ə d eɪ',
   sunday: 's ʌ n d eɪ', today: 't ə d eɪ', tomorrow: 't ə m ɒ ɹ əʊ',
   lucy: 'l uː s i', mia: 'm iː ə',
+  housewife: 'h aʊ s w aɪ f', cannot: 'k æ n ɒ t', 'non-living': 'n ɒ n l ɪ v ɪ ŋ',
   is: 'ɪ z', it: 'ɪ t', in: 'ɪ n', on: 'ɒ n', at: 'æ t', to: 't uː', of: 'ɒ v',
   and: 'æ n d', you: 'j uː', your: 'j ɔː', he: 'h iː', she: 'ʃ iː', we: 'w iː',
   they: 'ð eɪ', me: 'm iː', my: 'm aɪ', her: 'h ɜː', his: 'h ɪ z',

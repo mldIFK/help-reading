@@ -6,6 +6,8 @@
  * exercices ne fassent aucune difference entre les unes et les autres.
  */
 
+import { BEGINNER_TOPIC_LESSONS } from './beginnerTopicLessons.js'
+
 export const BUILT_IN_LESSONS = [
   {
     id: 'school',
@@ -223,6 +225,7 @@ export const BUILT_IN_LESSONS = [
     readingText:
       'I have a little cat. Her name is Mia. She is black and white. Every morning, Mia runs in the garden. She likes to climb the big tree. In the evening, she sleeps on my bed. I am very happy with my cat.',
   },
+  ...BEGINNER_TOPIC_LESSONS,
 ]
 
 export function findBuiltInLesson(lessonId) {

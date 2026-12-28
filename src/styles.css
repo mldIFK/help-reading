@@ -216,7 +216,7 @@ button {
 
 @media (min-width: 620px) {
   .mode-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   }
 }
 
@@ -265,6 +265,10 @@ button {
 
 .mode-card.dictation {
   border-color: #d7c79c;
+}
+
+.mode-card.questions {
+  border-color: #a9c7cf;
 }
 
 /* ----------------------------- Choix de lecon ---------------------------- */
@@ -442,6 +446,78 @@ button {
   font-size: 0.9rem;
   text-align: center;
   margin: 0;
+}
+
+/* ------------------------------- Questions ------------------------------- */
+
+.answer-list {
+  display: grid;
+  gap: 12px;
+}
+
+.answer-list .btn {
+  width: 100%;
+  font-size: 1.25rem;
+}
+
+/* Scene « ou est l'objet ? » : le repere est dessine, l'objet est place par rapport a lui. */
+.position-scene {
+  position: relative;
+  width: 220px;
+  height: 170px;
+  margin: 0 auto;
+}
+
+.position-scene .landmark {
+  position: absolute;
+  left: 60px;
+  bottom: 10px;
+  width: 100px;
+  height: 70px;
+}
+
+.position-scene .landmark.box {
+  background: var(--brand-gold);
+  border: 5px solid var(--brand-gold-dark);
+  border-radius: 6px;
+}
+
+/* La boite ouverte est translucide : on doit voir l'objet a l'interieur. */
+.position-scene .landmark.open-box {
+  border: 6px solid var(--brand-gold-dark);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  background: var(--brand-gold-tint);
+}
+
+.position-scene .landmark.table {
+  border-top: 12px solid var(--brand-gold-dark);
+  border-left: 8px solid var(--brand-gold-dark);
+  border-right: 8px solid var(--brand-gold-dark);
+}
+
+.position-scene .scene-object {
+  position: absolute;
+  left: 86px;
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.position-scene .scene-object.in {
+  bottom: 18px;
+}
+
+.position-scene .scene-object.on {
+  bottom: 80px;
+}
+
+.position-scene .scene-object.under {
+  bottom: 8px;
+}
+
+.position-scene .scene-object.next-to {
+  left: 168px;
+  bottom: 8px;
 }
 
 /* ------------------------------- Micro ----------------------------------- */
