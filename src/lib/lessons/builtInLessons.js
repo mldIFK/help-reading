@@ -7,8 +7,9 @@
  */
 
 import { BEGINNER_TOPIC_LESSONS } from './beginnerTopicLessons.js'
+import { SHARED_QUESTIONS_BY_LESSON_ID } from './sharedLessonQuestions.js'
 
-export const BUILT_IN_LESSONS = [
+const LESSONS_BEFORE_SHARED_QUESTIONS = [
   {
     id: 'school',
     emoji: '🎒',
@@ -227,6 +228,11 @@ export const BUILT_IN_LESSONS = [
   },
   ...BEGINNER_TOPIC_LESSONS,
 ]
+
+export const BUILT_IN_LESSONS = LESSONS_BEFORE_SHARED_QUESTIONS.map((lesson) => ({
+  ...lesson,
+  questions: [...(lesson.questions ?? []), ...SHARED_QUESTIONS_BY_LESSON_ID[lesson.id]],
+}))
 
 export function findBuiltInLesson(lessonId) {
   return BUILT_IN_LESSONS.find((lesson) => lesson.id === lessonId) ?? null

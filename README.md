@@ -65,9 +65,9 @@ Tapez cette adresse dans le navigateur de la tablette (les deux appareils doiven
 | ✍️ **Dictée** | Écoute puis écrit le mot | Corrige lettre par lettre |
 | ❓ **Questions** | Écoute une question et touche la bonne réponse | Lit la question et la réponse, félicite ou fait réessayer |
 
-Le mode **Questions** n'est proposé que pour les leçons qui contiennent des
-questions : métiers, *he / she / it*, états de l'eau, vivant et non-vivant,
-*Where is it?*.
+Le mode **Questions** est proposé pour toutes les leçons livrées avec
+l'application (*Is he / she / it…?* et *Where's the…?*). Les leçons saisies par
+le parent n'ont pas de questions.
 
 Dans le mode **Écouter** :
 - **🐢 Mot par mot** : chaque mot est prononcé lentement, l'un après l'autre.
@@ -258,6 +258,8 @@ src/
     lessons/
       builtInLessons.js           les leçons livrées avec l'application
       beginnerTopicLessons.js     métiers, he/she/it, eau, vivant, positions, jouets
+      sharedLessonQuestions.js    les questions Is…? / Where's…? de chaque leçon
+      questionBuilders.js         fabrique ces deux formes de questions
       availableExercises.js       les exercices proposés selon la leçon
       objectPositions.js          in / on / under / next to, et les repères dessinés
       lessonContent.js            ce qu'une leçon offre à travailler

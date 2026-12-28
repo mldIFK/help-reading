@@ -46,12 +46,12 @@ describe('beginner topic lessons', () => {
   })
 
   it('teaches the four positions with "Where is" questions, each one illustrated', () => {
-    const questions = findBuiltInLesson('where-is-it').questions
+    const questions = findBuiltInLesson('where-is-it').questions.filter((question) => question.scene)
 
     expect(englishWordsOf('where-is-it')).toEqual(
       expect.arrayContaining(['in', 'on', 'under', 'next to'])
     )
-    questions.forEach((question) => expect(question.prompt).toMatch(/^Where is the /))
+    questions.forEach((question) => expect(question.prompt).toMatch(/^Where('s| is) the /))
     expect(new Set(questions.map((question) => question.scene.position))).toEqual(
       new Set(Object.values(OBJECT_POSITIONS))
     )
@@ -65,6 +65,15 @@ describe('beginner topic lessons', () => {
 })
 
 describe('lesson questions', () => {
+  it('asks both "Is he, she, it?" and "Where’s?" questions in every built-in lesson', () => {
+    BUILT_IN_LESSONS.forEach((lesson) => {
+      const prompts = (lesson.questions ?? []).map((question) => question.prompt)
+
+      expect(prompts.some((prompt) => /^Is (he|she|it) /.test(prompt)), lesson.id).toBe(true)
+      expect(prompts.some((prompt) => prompt.startsWith("Where's ")), lesson.id).toBe(true)
+    })
+  })
+
   it('offers the right answer among several distinct choices', () => {
     expect(allQuestions.length).toBeGreaterThan(0)
 
