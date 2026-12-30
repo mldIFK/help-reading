@@ -250,6 +250,7 @@ src/
     text/
       textSegmentation.js         découpe un texte en phrases, mots et jetons affichables
       wordNormalization.js        met deux mots sous forme comparable, distance d'édition
+      wordOutline.js              la silhouette du mot à écrire en dictée
       readingScript.js            la partition de lecture : phrases + numéro de chaque mot
     scoring/
       pronunciationScoring.js     aligne ce qui était à lire avec ce qui a été entendu
@@ -273,6 +274,9 @@ src/
       settingsRepository.js       réglages
       lessonRepository.js         leçons saisies par le parent
       progressRepository.js       étoiles et historique
+    pictures/
+      pictograms.js               découpe une image en emojis, nomme leur fichier
+      drawnPictograms.js          les emojis remplacés par un dessin de l'appli
     exerciseTypes.js              les exercices
   hooks/
     useSpeechPlayer.js            le lecteur vocal partagé (voix + réglages)

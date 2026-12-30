@@ -8,8 +8,6 @@
 
 import { createPronunciationDictionary } from './pronunciationDictionary.js'
 
-const DICTIONARY_PATH = '/pronunciation/en-GB.txt'
-
 let loadingDictionary = null
 
 export function loadPronunciationDictionary() {
@@ -19,7 +17,8 @@ export function loadPronunciationDictionary() {
 }
 
 async function fetchDictionary() {
-  const response = await fetch(DICTIONARY_PATH)
+  // Le site publié vit sous un sous-dossier : l'adresse part de la base de l'appli.
+  const response = await fetch(`${import.meta.env.BASE_URL}pronunciation/en-GB.txt`)
   const contentType = response.headers.get('content-type') ?? ''
 
   // Un code 200 ne suffit pas : devant une adresse inconnue, le serveur de

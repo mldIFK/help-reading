@@ -432,7 +432,7 @@ button {
 }
 
 .word-card .drawing,
-.word-card .emoji img.drawn {
+.word-card .emoji img.drawn:only-child {
   width: min(11rem, 60%);
   height: auto;
 }
@@ -449,6 +449,7 @@ button {
 }
 
 .word-outline {
+  white-space: pre-wrap;
   letter-spacing: 0.25em;
   color: var(--text-faint);
 }

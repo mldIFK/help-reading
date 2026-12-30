@@ -7,6 +7,10 @@
 const DISPLAY_VARIANT_SELECTOR = '\uFE0F'
 
 export function splitIntoPictograms(picture) {
+  // Les navigateurs anciens n'ont pas Intl.Segmenter : mieux vaut afficher
+  // l'image telle quelle qu'une page blanche.
+  if (!Intl.Segmenter) return picture ? [picture] : []
+
   const segmenter = new Intl.Segmenter()
   return [...segmenter.segment(picture ?? '')].map(({ segment }) => segment)
 }

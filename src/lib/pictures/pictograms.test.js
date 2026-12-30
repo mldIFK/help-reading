@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { pictogramFileName, splitIntoPictograms } from './pictograms.js'
 
 describe('splitIntoPictograms', () => {
@@ -13,6 +13,15 @@ describe('splitIntoPictograms', () => {
   it('has nothing to show for a missing picture', () => {
     expect(splitIntoPictograms(undefined)).toEqual([])
     expect(splitIntoPictograms('')).toEqual([])
+  })
+
+  it('keeps the picture as it is on a browser that cannot split it', () => {
+    vi.stubGlobal('Intl', {})
+
+    expect(splitIntoPictograms('👦😀')).toEqual(['👦😀'])
+    expect(splitIntoPictograms('')).toEqual([])
+
+    vi.unstubAllGlobals()
   })
 })
 

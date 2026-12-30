@@ -4,6 +4,7 @@ import { starsForDictation } from '../lib/scoring/rewards.js'
 import { listDictationWords } from '../lib/lessons/lessonContent.js'
 import { EXERCISE_TYPE } from '../lib/exerciseTypes.js'
 import VocabularyPicture from './VocabularyPicture.jsx'
+import { buildWordOutline } from '../lib/text/wordOutline.js'
 import Pictogram from './Pictogram.jsx'
 
 /**
@@ -183,15 +184,7 @@ export default function DictationScreen({ lesson, speechPlayer, settings, onExer
 
 /** Le mot a trouver, remplace par des tirets, avec les indices deja demandes. */
 function WordOutline({ word, revealedLetterCount }) {
-  const revealedPart = word.slice(0, revealedLetterCount)
-  const hiddenLetterCount = Math.max(0, word.replace(/\s/g, '').length - revealedLetterCount)
-
-  return (
-    <div className="en word-outline">
-      {revealedPart}
-      {'_'.repeat(hiddenLetterCount)}
-    </div>
-  )
+  return <div className="en word-outline">{buildWordOutline(word, revealedLetterCount)}</div>
 }
 
 function SpellingCorrection({ correction }) {

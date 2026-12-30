@@ -5,7 +5,7 @@
  * parent, pour que les ecrans n'aient plus qu'a demander « prononce ce texte ».
  */
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   isSpeechSynthesisAvailable,
   loadAvailableVoices,
@@ -42,6 +42,10 @@ export function useSpeechPlayer(settings) {
     [englishVoices, settings.chosenVoiceIdentifier]
   )
 
+  // Change à chaque nouvelle lecture et à chaque arrêt : une phrase découpée en
+  // morceaux sait ainsi qu'elle est dépassée et ne doit plus continuer.
+  const currentReadingRef = useRef(0)
+
   const speechPlayer = useMemo(
     () => ({
       voice,
@@ -57,6 +61,8 @@ export function useSpeechPlayer(settings) {
        * c'est ce qui permet a un ecran de proposer le choix entre les deux.
        */
       async speak(text, { slowly = false, onWordBoundary = null, useRecordedVoice = true } = {}) {
+        currentReadingRef.current += 1
+        const reading = currentReadingRef.current
         const speed = slowly ? slowReadingSpeed(settings.readingSpeed) : settings.readingSpeed
 
         if (!useRecordedVoice) {
@@ -67,6 +73,8 @@ export function useSpeechPlayer(settings) {
         const segments = buildSpokenSegments(text, (word) => recordingByWord.has(word))
 
         for (const segment of segments) {
+          if (reading !== currentReadingRef.current) return
+
           if (segment.kind === SPOKEN_SEGMENT_KIND.recordedWord) {
             onWordBoundary?.(segment.startOffset)
             await playRecordedAudio(recordingByWord.get(segment.text), { speed })
@@ -84,6 +92,7 @@ export function useSpeechPlayer(settings) {
       },
 
       stop() {
+        currentReadingRef.current += 1
         stopSpeaking()
         stopRecordedAudioPlayback()
       },
