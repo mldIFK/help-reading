@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { listVocabulary } from '../lib/lessons/lessonContent.js'
 import { useCancellableSpeechSequence } from '../hooks/useCancellableSpeechSequence.js'
+import VocabularyPicture from './VocabularyPicture.jsx'
 
 /**
  * Fiches de vocabulaire : un mot a la fois, en grand, avec son image et sa
@@ -42,7 +43,7 @@ export default function VocabularyFlashcards({ lesson, speechPlayer, settings })
   return (
     <>
       <div className="card word-card">
-        <div className="emoji">{currentCard.emoji ?? lesson.emoji ?? '🔤'}</div>
+        <VocabularyPicture entry={currentCard} fallbackEmoji={lesson.emoji ?? '🔤'} />
         <div className="en">{currentCard.english}</div>
         {settings.showFrenchTranslation && currentCard.french && (
           <div className="fr">{currentCard.french}</div>

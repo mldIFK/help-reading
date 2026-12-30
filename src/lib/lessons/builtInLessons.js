@@ -6,7 +6,10 @@
  * exercices ne fassent aucune difference entre les unes et les autres.
  */
 
-export const BUILT_IN_LESSONS = [
+import { BEGINNER_TOPIC_LESSONS } from './beginnerTopicLessons.js'
+import { SHARED_QUESTIONS_BY_LESSON_ID } from './sharedLessonQuestions.js'
+
+const LESSONS_BEFORE_SHARED_QUESTIONS = [
   {
     id: 'school',
     emoji: '🎒',
@@ -135,6 +138,8 @@ export const BUILT_IN_LESSONS = [
       { english: 'grandmother', french: 'grand-mère', emoji: '👵' },
       { english: 'grandfather', french: 'grand-père', emoji: '👴' },
       { english: 'friend', french: 'ami', emoji: '🧒' },
+      { english: 'aunt', french: 'tante', drawing: 'aunt' },
+      { english: 'uncle', french: 'oncle', drawing: 'uncle' },
     ],
     readingText: 'This is my family. I have one brother and one sister. We live in a big house.',
   },
@@ -223,7 +228,13 @@ export const BUILT_IN_LESSONS = [
     readingText:
       'I have a little cat. Her name is Mia. She is black and white. Every morning, Mia runs in the garden. She likes to climb the big tree. In the evening, she sleeps on my bed. I am very happy with my cat.',
   },
+  ...BEGINNER_TOPIC_LESSONS,
 ]
+
+export const BUILT_IN_LESSONS = LESSONS_BEFORE_SHARED_QUESTIONS.map((lesson) => ({
+  ...lesson,
+  questions: [...(lesson.questions ?? []), ...SHARED_QUESTIONS_BY_LESSON_ID[lesson.id]],
+}))
 
 export function findBuiltInLesson(lessonId) {
   return BUILT_IN_LESSONS.find((lesson) => lesson.id === lessonId) ?? null

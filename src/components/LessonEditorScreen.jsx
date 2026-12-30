@@ -8,6 +8,7 @@ import { extractVocabularyFromReadingText } from '../lib/lessons/lessonContent.j
 import { createLessonIdentifier } from '../lib/storage/lessonRepository.js'
 import LessonImportField from './LessonImportField.jsx'
 import VocabularyWordRecordings from './VocabularyWordRecordings.jsx'
+import Pictogram from './Pictogram.jsx'
 
 /**
  * Saisie des devoirs de la semaine par le parent.
@@ -120,7 +121,7 @@ export default function LessonEditorScreen({ lesson, onSave, onCancel, wordRecor
                 aria-pressed={picture === candidatePicture}
                 aria-label={`Image ${candidatePicture}`}
               >
-                {candidatePicture}
+                <Pictogram emoji={candidatePicture} />
               </button>
             ))}
           </div>

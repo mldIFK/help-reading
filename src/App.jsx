@@ -20,6 +20,7 @@ import LessonEditorScreen from './components/LessonEditorScreen.jsx'
 import LessonPickerScreen from './components/LessonPickerScreen.jsx'
 import ListeningScreen from './components/ListeningScreen.jsx'
 import ProgressScreen from './components/ProgressScreen.jsx'
+import QuestionsScreen from './components/QuestionsScreen.jsx'
 import ReadAloudScreen from './components/ReadAloudScreen.jsx'
 import SettingsScreen from './components/SettingsScreen.jsx'
 import VoiceStudioScreen from './components/VoiceStudioScreen.jsx'
@@ -50,6 +51,7 @@ const SCREEN_TITLES = {
   [SCREEN.listening]: 'Écouter',
   [SCREEN.readAloud]: 'Lire à voix haute',
   [SCREEN.dictation]: 'Dictée',
+  [SCREEN.questions]: 'Questions',
 }
 
 export default function App() {
@@ -199,6 +201,8 @@ export default function App() {
         {currentScreen === SCREEN.readAloud && <ReadAloudScreen {...exerciseProps} />}
 
         {currentScreen === SCREEN.dictation && <DictationScreen {...exerciseProps} />}
+
+        {currentScreen === SCREEN.questions && <QuestionsScreen {...exerciseProps} />}
 
         {currentScreen === SCREEN.voiceStudio && <VoiceStudioScreen />}
 

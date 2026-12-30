@@ -56,13 +56,18 @@ Tapez cette adresse dans le navigateur de la tablette (les deux appareils doiven
 
 ---
 
-## 2. Les trois modes
+## 2. Les modes
 
 | Mode | Ce que fait l'enfant | Ce que fait l'appli |
 |---|---|---|
 | 🔊 **Écouter** | Regarde les mots et le texte | Prononce chaque mot, surligne le mot lu, traduit |
 | 🎤 **Lire tout haut** | Lit la phrase dans le micro | Écoute, colorie chaque mot (vert / orange / rouge), donne un score et des étoiles |
 | ✍️ **Dictée** | Écoute puis écrit le mot | Corrige lettre par lettre |
+| ❓ **Questions** | Écoute une question et touche la bonne réponse | Lit la question et la réponse, félicite ou fait réessayer |
+
+Le mode **Questions** est proposé pour toutes les leçons livrées avec
+l'application (*Is he / she / it…?* et *Where's the…?*). Les leçons saisies par
+le parent n'ont pas de questions.
 
 Dans le mode **Écouter** :
 - **🐢 Mot par mot** : chaque mot est prononcé lentement, l'un après l'autre.
@@ -142,8 +147,10 @@ La leçon est enregistrée sur l'appareil et réutilisable dans les trois modes.
 Les leçons personnelles peuvent être modifiées (✏️) ou supprimées (🗑️) depuis
 l'écran « Choisir une leçon ».
 
-12 leçons sont déjà intégrées (couleurs, nombres, animaux, famille, nourriture,
-école, corps, jours, vêtements, premières phrases, une petite histoire…).
+17 leçons sont déjà intégrées (couleurs, nombres, animaux, famille, nourriture,
+école, corps, jours, vêtements, premières phrases, une petite histoire, métiers,
+états de l'eau, vivant et non-vivant, *in / on / under / next to*,
+jeux du parc, jouets et affaires).
 
 ### Sauvegarde et partage
 
@@ -243,13 +250,19 @@ src/
     text/
       textSegmentation.js         découpe un texte en phrases, mots et jetons affichables
       wordNormalization.js        met deux mots sous forme comparable, distance d'édition
+      wordOutline.js              la silhouette du mot à écrire en dictée
       readingScript.js            la partition de lecture : phrases + numéro de chaque mot
     scoring/
       pronunciationScoring.js     aligne ce qui était à lire avec ce qui a été entendu
       spellingComparison.js       correction de la dictée, lettre par lettre
       rewards.js                  barème des étoiles et messages d'encouragement
     lessons/
-      builtInLessons.js           les 12 leçons livrées avec l'application
+      builtInLessons.js           les leçons livrées avec l'application
+      beginnerTopicLessons.js     métiers, eau, vivant, positions, jouets
+      sharedLessonQuestions.js    les questions Is…? / Where's…? de chaque leçon
+      questionBuilders.js         fabrique ces deux formes de questions
+      availableExercises.js       les exercices proposés selon la leçon
+      objectPositions.js          in / on / under / next to, et les repères dessinés
       lessonContent.js            ce qu'une leçon offre à travailler
       lessonParsing.js            lecture/écriture de la liste « anglais = français »
     speech/
@@ -261,18 +274,24 @@ src/
       settingsRepository.js       réglages
       lessonRepository.js         leçons saisies par le parent
       progressRepository.js       étoiles et historique
-    exerciseTypes.js              les trois exercices
+    pictures/
+      pictograms.js               découpe une image en emojis, nomme leur fichier
+      drawnPictograms.js          les emojis remplacés par un dessin de l'appli
+    exerciseTypes.js              les exercices
   hooks/
     useSpeechPlayer.js            le lecteur vocal partagé (voix + réglages)
     useCancellableSpeechSequence.js  enchaînements de lecture interruptibles
   components/                     un fichier par écran
+    pictures/                     les dessins des mots sans emoji (jeux du parc, tante, oncle)
+  assets/drawings/                les dessins de l'appli qui remplacent un emoji (école, couleurs, animaux, famille, nourriture, vêtements, positions, jouets)
+  assets/fluent-emoji/            les illustrations Fluent Emoji (Microsoft, licence MIT)
   App.jsx                         état partagé et navigation
 ```
 
 ### Tests
 
 ```bash
-npm test            # 151 tests
+npm test            # la suite complète
 npm run test:watch  # relance à chaque modification
 ```
 
@@ -290,7 +309,7 @@ d'interface qui simulent une vraie utilisation.
 `.githooks/pre-commit` lance deux vérifications avant chaque commit et le refuse
 si l'une des deux échoue :
 
-1. `npm test` — les 151 tests doivent être verts ;
+1. `npm test` — tous les tests doivent être verts ;
 2. `npm run build` — le projet doit compiler.
 
 La seconde n'est pas redondante : une erreur de syntaxe dans un écran qu'aucun

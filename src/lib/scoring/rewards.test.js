@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   MAXIMUM_STARS_PER_EXERCISE,
   encouragementForPronunciation,
+  starsForAnswer,
   starsForDictation,
   starsForPronunciation,
 } from './rewards.js'
@@ -56,5 +57,12 @@ describe('encouragementForPronunciation', () => {
     for (let percentage = 0; percentage <= 100; percentage += 5) {
       expect(encouragementForPronunciation(percentage).length).toBeGreaterThan(0)
     }
+  })
+})
+
+describe('starsForAnswer', () => {
+  it('rewards more a question answered right away than after a mistake', () => {
+    expect(starsForAnswer({ attemptNumber: 1 })).toBe(2)
+    expect(starsForAnswer({ attemptNumber: 3 })).toBe(1)
   })
 })

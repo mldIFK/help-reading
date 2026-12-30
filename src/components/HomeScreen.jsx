@@ -1,9 +1,10 @@
-import { EXERCISES } from '../lib/exerciseTypes.js'
+import { listAvailableExercises } from '../lib/lessons/availableExercises.js'
 import { isSpeechRecognitionAvailable } from '../lib/speech/speechRecognitionService.js'
 import { isSpeechSynthesisAvailable } from '../lib/speech/speechSynthesisService.js'
+import Pictogram from './Pictogram.jsx'
 
 /**
- * Accueil : la lecon du moment, puis les trois exercices.
+ * Accueil : la lecon du moment, puis ses exercices.
  *
  * Les limitations de l'appareil sont annoncees ici plutot que decouvertes au
  * milieu d'un exercice.
@@ -17,7 +18,7 @@ export default function HomeScreen({
   return (
     <>
       <button className="lesson-chip" onClick={onChangeLesson}>
-        <span className="emoji">{lesson?.emoji ?? '📚'}</span>
+        <span className="emoji"><Pictogram emoji={lesson?.emoji ?? '📚'} /></span>
         <span className="lesson-chip-text">
           <span className="title">{lesson?.title ?? 'Choisir une leçon'}</span>
           <span className="sub">{lesson?.subtitle ?? 'Appuie pour changer'}</span>
@@ -26,13 +27,15 @@ export default function HomeScreen({
       </button>
 
       <div className="mode-grid">
-        {EXERCISES.map((exercise) => (
+        {listAvailableExercises(lesson).map((exercise) => (
           <button
             key={exercise.type}
             className={`mode-card ${exercise.type}`}
             onClick={() => onStartExercise(exercise.type)}
           >
-            <span className="emoji">{exercise.emoji}</span>
+            <span className="emoji">
+              <Pictogram emoji={exercise.emoji} />
+            </span>
             <span className="name">{exercise.name}</span>
             <span className="hint">{exercise.hint}</span>
           </button>

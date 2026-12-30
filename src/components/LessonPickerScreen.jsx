@@ -1,3 +1,5 @@
+import Pictogram from './Pictogram.jsx'
+
 /**
  * Choix de la lecon.
  *
@@ -67,7 +69,7 @@ function LessonTile({ lesson, isSelected, onSelect, onEdit, onDelete }) {
         onClick={() => onSelect(lesson.id)}
         aria-current={isSelected}
       >
-        <span className="emoji">{lesson.emoji ?? '📚'}</span>
+        <span className="emoji"><Pictogram emoji={lesson.emoji ?? '📚'} /></span>
         <span className="title">{lesson.title}</span>
         <span className="sub">{lesson.subtitle}</span>
       </button>

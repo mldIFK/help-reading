@@ -1,4 +1,4 @@
-import { EXERCISE_TYPE } from '../lib/exerciseTypes.js'
+import { EXERCISES } from '../lib/exerciseTypes.js'
 import { clearProgress } from '../lib/storage/progressRepository.js'
 
 /**
@@ -23,7 +23,7 @@ export default function ProgressScreen({ progress, onProgressCleared }) {
         <ul className="muted">
           {progress.recentExercises.slice(0, EXERCISES_SHOWN_IN_HISTORY).map((exercise) => (
             <li key={exercise.completedAt}>
-              {exercise.exerciseType === EXERCISE_TYPE.readAloud ? '🎤' : '✍️'} {exercise.subject} —{' '}
+              {emojiOfExerciseType(exercise.exerciseType)} {exercise.subject} —{' '}
               {'⭐'.repeat(exercise.earnedStars)}
               {exercise.scorePercentage !== undefined ? ` (${exercise.scorePercentage}%)` : ''}
             </li>
@@ -41,4 +41,8 @@ export default function ProgressScreen({ progress, onProgressCleared }) {
       </button>
     </section>
   )
+}
+
+function emojiOfExerciseType(exerciseType) {
+  return EXERCISES.find((exercise) => exercise.type === exerciseType)?.emoji ?? '⭐'
 }
