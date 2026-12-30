@@ -3,6 +3,7 @@ import { hasQuestions } from '../lib/lessons/availableExercises.js'
 import { starsForAnswer } from '../lib/scoring/rewards.js'
 import { EXERCISE_TYPE } from '../lib/exerciseTypes.js'
 import PositionScene from './PositionScene.jsx'
+import Pictogram from './Pictogram.jsx'
 
 /**
  * Questions : l'application pose une question en anglais, l'enfant touche la
@@ -75,7 +76,7 @@ export default function QuestionsScreen({ lesson, speechPlayer, settings, onExer
         {currentQuestion.scene ? (
           <PositionScene scene={currentQuestion.scene} />
         ) : (
-          <div className="emoji">{currentQuestion.picture}</div>
+          <div className="emoji"><Pictogram emoji={currentQuestion.picture} /></div>
         )}
         <div className="en">{currentQuestion.prompt}</div>
         {settings.showFrenchTranslation && <div className="fr">{currentQuestion.french}</div>}

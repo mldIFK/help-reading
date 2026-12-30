@@ -147,10 +147,10 @@ La leçon est enregistrée sur l'appareil et réutilisable dans les trois modes.
 Les leçons personnelles peuvent être modifiées (✏️) ou supprimées (🗑️) depuis
 l'écran « Choisir une leçon ».
 
-18 leçons sont déjà intégrées (couleurs, nombres, animaux, famille, nourriture,
+17 leçons sont déjà intégrées (couleurs, nombres, animaux, famille, nourriture,
 école, corps, jours, vêtements, premières phrases, une petite histoire, métiers,
-*he / she / it*, états de l'eau, vivant et non-vivant, *in / on / under / next to*,
-jouets et affaires).
+états de l'eau, vivant et non-vivant, *in / on / under / next to*,
+jeux du parc, jouets et affaires).
 
 ### Sauvegarde et partage
 
@@ -257,7 +257,7 @@ src/
       rewards.js                  barème des étoiles et messages d'encouragement
     lessons/
       builtInLessons.js           les leçons livrées avec l'application
-      beginnerTopicLessons.js     métiers, he/she/it, eau, vivant, positions, jouets
+      beginnerTopicLessons.js     métiers, eau, vivant, positions, jouets
       sharedLessonQuestions.js    les questions Is…? / Where's…? de chaque leçon
       questionBuilders.js         fabrique ces deux formes de questions
       availableExercises.js       les exercices proposés selon la leçon
@@ -278,6 +278,9 @@ src/
     useSpeechPlayer.js            le lecteur vocal partagé (voix + réglages)
     useCancellableSpeechSequence.js  enchaînements de lecture interruptibles
   components/                     un fichier par écran
+    pictures/                     les dessins des mots sans emoji (jeux du parc, tante, oncle)
+  assets/drawings/                les dessins de l'appli qui remplacent un emoji (école, couleurs, animaux, famille, nourriture, vêtements, positions, jouets)
+  assets/fluent-emoji/            les illustrations Fluent Emoji (Microsoft, licence MIT)
   App.jsx                         état partagé et navigation
 ```
 

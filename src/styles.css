@@ -425,6 +425,18 @@ button {
   line-height: 1;
 }
 
+.pictogram img {
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+}
+
+.word-card .drawing,
+.word-card .emoji img.drawn {
+  width: min(11rem, 60%);
+  height: auto;
+}
+
 .word-card .en {
   font-size: clamp(2rem, 8vw, 3rem);
   font-weight: bold;

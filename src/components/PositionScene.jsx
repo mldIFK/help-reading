@@ -1,3 +1,5 @@
+import Pictogram from './Pictogram.jsx'
+
 /**
  * Dessin d'un objet place dans, sur, sous ou a cote d'un repere.
  */
@@ -10,7 +12,7 @@ export default function PositionScene({ scene }) {
       data-position={scene.position}
     >
       <div className={`landmark ${scene.landmark}`} />
-      <span className={`scene-object ${scene.position}`}>{scene.object}</span>
+      <span className={`scene-object ${scene.position}`}><Pictogram emoji={scene.object} isBall /></span>
     </div>
   )
 }

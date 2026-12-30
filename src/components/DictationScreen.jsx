@@ -3,6 +3,8 @@ import { LETTER_RESULT, compareTypedSpelling } from '../lib/scoring/spellingComp
 import { starsForDictation } from '../lib/scoring/rewards.js'
 import { listDictationWords } from '../lib/lessons/lessonContent.js'
 import { EXERCISE_TYPE } from '../lib/exerciseTypes.js'
+import VocabularyPicture from './VocabularyPicture.jsx'
+import Pictogram from './Pictogram.jsx'
 
 /**
  * Dictee : l'application prononce un mot, l'enfant l'ecrit, et la correction
@@ -106,7 +108,13 @@ export default function DictationScreen({ lesson, speechPlayer, settings, onExer
   return (
     <>
       <div className="card word-card">
-        <div className="emoji">{isSolved ? (currentWord.emoji ?? '✅') : '❓'}</div>
+        {isSolved ? (
+          <VocabularyPicture entry={currentWord} fallbackEmoji="✅" />
+        ) : (
+          <div className="emoji">
+            <Pictogram emoji="❓" />
+          </div>
+        )}
 
         {isSolved ? (
           <div className="en">{currentWord.english}</div>

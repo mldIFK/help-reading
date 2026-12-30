@@ -138,6 +138,8 @@ const LESSONS_BEFORE_SHARED_QUESTIONS = [
       { english: 'grandmother', french: 'grand-mère', emoji: '👵' },
       { english: 'grandfather', french: 'grand-père', emoji: '👴' },
       { english: 'friend', french: 'ami', emoji: '🧒' },
+      { english: 'aunt', french: 'tante', drawing: 'aunt' },
+      { english: 'uncle', french: 'oncle', drawing: 'uncle' },
     ],
     readingText: 'This is my family. I have one brother and one sister. We live in a big house.',
   },

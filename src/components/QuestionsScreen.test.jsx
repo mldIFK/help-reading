@@ -116,7 +116,7 @@ describe('QuestionsScreen', () => {
 
     await goToNextQuestion(user)
 
-    expect(screen.getByRole('img')).toHaveAttribute('data-position', 'under')
+    expect(screen.getByRole('img', { name: /regarde où est/i })).toHaveAttribute('data-position', 'under')
   })
 
   it('explains what to do when the lesson has no question', () => {

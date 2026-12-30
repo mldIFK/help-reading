@@ -1,6 +1,7 @@
 import { listAvailableExercises } from '../lib/lessons/availableExercises.js'
 import { isSpeechRecognitionAvailable } from '../lib/speech/speechRecognitionService.js'
 import { isSpeechSynthesisAvailable } from '../lib/speech/speechSynthesisService.js'
+import Pictogram from './Pictogram.jsx'
 
 /**
  * Accueil : la lecon du moment, puis ses exercices.
@@ -17,7 +18,7 @@ export default function HomeScreen({
   return (
     <>
       <button className="lesson-chip" onClick={onChangeLesson}>
-        <span className="emoji">{lesson?.emoji ?? '📚'}</span>
+        <span className="emoji"><Pictogram emoji={lesson?.emoji ?? '📚'} /></span>
         <span className="lesson-chip-text">
           <span className="title">{lesson?.title ?? 'Choisir une leçon'}</span>
           <span className="sub">{lesson?.subtitle ?? 'Appuie pour changer'}</span>
@@ -32,7 +33,9 @@ export default function HomeScreen({
             className={`mode-card ${exercise.type}`}
             onClick={() => onStartExercise(exercise.type)}
           >
-            <span className="emoji">{exercise.emoji}</span>
+            <span className="emoji">
+              <Pictogram emoji={exercise.emoji} />
+            </span>
             <span className="name">{exercise.name}</span>
             <span className="hint">{exercise.hint}</span>
           </button>

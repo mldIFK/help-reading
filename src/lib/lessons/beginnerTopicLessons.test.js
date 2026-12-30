@@ -25,14 +25,6 @@ describe('beginner topic lessons', () => {
     )
   })
 
-  it('asks about him, her and it with both kinds of questions', () => {
-    const prompts = promptsOf('he-she-it').join(' | ')
-
-    for (const opening of ['Is he', 'Is she', 'Is it', 'What is he', 'What is she', 'What is it']) {
-      expect(prompts).toContain(opening)
-    }
-  })
-
   it('teaches the phase changes of water', () => {
     expect(englishWordsOf('water-changes')).toEqual(
       expect.arrayContaining(['ice', 'water', 'steam', 'melt', 'freeze', 'evaporate'])
@@ -62,6 +54,17 @@ describe('beginner topic lessons', () => {
       expect.arrayContaining(['ball', 'doll', 'kite', 'bag', 'watch', 'umbrella'])
     )
   })
+
+  it('teaches the playground games, each one with its own drawing', () => {
+    const vocabulary = findBuiltInLesson('toys-belongings').vocabulary
+    const playgroundGames = ['swing', 'seesaw', 'slide', 'roundabout', 'sandpit', 'climbing frame']
+
+    playgroundGames.forEach((game) => {
+      const entry = vocabulary.find((candidate) => candidate.english === game)
+
+      expect(entry?.drawing ?? entry?.emoji, game).toBeTruthy()
+    })
+  })
 })
 
 describe('lesson questions', () => {
@@ -72,6 +75,16 @@ describe('lesson questions', () => {
       expect(prompts.some((prompt) => /^Is (he|she|it) /.test(prompt)), lesson.id).toBe(true)
       expect(prompts.some((prompt) => prompt.startsWith("Where's ")), lesson.id).toBe(true)
     })
+  })
+
+  it('asks at least six questions in every built-in lesson', () => {
+    BUILT_IN_LESSONS.forEach((lesson) => {
+      expect(lesson.questions.length, lesson.id).toBeGreaterThanOrEqual(6)
+    })
+  })
+
+  it('has no lesson made only for practising questions', () => {
+    expect(findBuiltInLesson('he-she-it')).toBeNull()
   })
 
   it('offers the right answer among several distinct choices', () => {
